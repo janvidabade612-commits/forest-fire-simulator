@@ -56,38 +56,27 @@ for(int i = 0; i < 10; i++) {
 }
 for(int i = 0; i < 10; i++) {
     for(int j = 0; j < 10; j++) {
-        if(newforest[i-1][j-1]==1)
-        {
-            newforest[i-1][j-1]=2;
+        if(forest[i][j]==2){
+            for(int x=-1;x<=1;x++){
+                for(int y=-1;y<=1;y++){
+                    int ni=x+i;
+                    int nj=y+j;
+                    if((ni>=0 && ni<10) && (nj>=0 && nj<10)){
+                        if(forest[ni][nj]==1){
+                            newforest[ni][nj]=2;
+                        }
+                    }
+                       
+                       
+                }
+            }
         }
-        if(newforest[i-1][j]==1)
-        {
-            newforest[i-1][j]=2;
-        }
-        if(newforest[i-1][j+1]==1)
-        {
-            newforest[i-1][j+1]=2;
-        }
-        if(newforest[i][j-1]==1)
-        {
-            newforest[i][j-1]=2;
-        }
-        if(newforest[i][j+1]==1)
-        {
-            newforest[i][j+1]=2;
-        }
-        if(newforest[i+1][j-1]==1)
-        {
-            newforest[i+1][j-1]=2;
-        }
-        if(newforest[i+1][j]==1)
-        {
-            newforest[i+1][j]=2;
-        }
-        if(newforest[i+1][j+1]==1)
-        {
-            newforest[i+1][j+1]=2;
-        }
+    }
+}
+printf("====Forest after Fire====\n");
+for(int i=0;i<10;i++){
+    for(int j=0;j<10;j++){
+
         if(newforest[i][j]==0)
         {
             printf(".\t");
@@ -112,8 +101,6 @@ for(int i = 0; i < 10; i++) {
         
     }
     printf("\n");
-    
 }
-   
-    return 0;
+return 0;
 }
