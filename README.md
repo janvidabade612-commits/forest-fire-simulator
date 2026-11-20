@@ -1,59 +1,91 @@
-**---Forest Fire Simulator---**
-A C-based Forest Fire Simulation that models how fire spreads through a forest using a two-dimensional array.
-The project demonstrates how neighbouring cells interact, how fire propagates, and how the state of a forest changes after each simulation step.
-**Project Overview**
-~Creates a forest represented by a 10 × 10 grid.
-~Assigns different states to each cell.
-~Identifies burning trees and their neighbouring cells.
-~Simulates fire spreading to adjacent healthy trees.
-~Displays the forest before and after fire propagation.
-~Calculates forest statistics.
-**Cell Representation**
-<img width="966" height="521" alt="image" src="https://github.com/user-attachments/assets/763998fc-a8e1-4bee-bd52-a3d6fc5c2a60" />
-**How the Simulation Works**
-~Initialise a 10 × 10 forest.
-~Display the original forest.
-~Calculate the initial forest statistics.
-~Create a separate array called newforest.
-~Check the original forest for burning trees.
-~Examine all eight neighbouring cells (including diagonals).
-~If a neighbouring cell contains a healthy tree, mark it as burning in newforest.
-~Display the updated forest and its statistics.
-**Fire Propagation Algorithm**
-The forest fire simulation uses a neighbourhood-based propagation algorithm to model how fire spreads from burning trees to adjacent healthy trees. The forest is represented as a 10 × 10 two-dimensional array, where each cell corresponds to a specific forest location.
-1. Initialisation and Array Copying
-- The original forest is initialised with four possible cell states: Empty (`0`), Healthy (`1`), Burning (`2`) and Burnt (`3`).
-- The initial forest is displayed, and the number of cells belonging to each state is calculated.
-- A separate array, `newforest[10][10]`, is created as a copy of the original forest to store the updated states.
-2. Identifying Burning Trees
+
+## How the Simulation Works
+
+The simulation follows a sequence of operations to initialise the forest, identify burning trees, propagate fire and display the updated forest.
+
+1. Initialise a 10 × 10 forest.
+2. Display the original forest.
+3. Calculate the initial forest statistics.
+4. Create a separate array called `newforest`.
+5. Identify burning trees in the original forest.
+6. Examine all eight neighbouring cells, including diagonal positions.
+7. If a neighbouring cell contains a healthy tree, mark it as burning in `newforest`.
+8. Display the updated forest and calculate its statistics.
+
+---
+
+## Fire Propagation Algorithm
+
+The forest fire simulation uses a neighbourhood-based propagation algorithm to model how fire spreads from burning trees to adjacent healthy trees.
+
+### 1. Initialisation and Array Copying
+
+- Initialise the original forest with four possible cell states: Empty (`0`), Healthy (`1`), Burning (`2`) and Burnt (`3`).
+- Display the initial forest and calculate the number of cells belonging to each state.
+- Create a separate array, `newforest[10][10]`, by copying the original forest. This array stores the updated forest states.
+
+### 2. Identifying Burning Trees
+
 The algorithm traverses the original forest using nested loops to identify cells containing burning trees (value `2`).
-For every burning tree located at position `(i, j)`, the algorithm examines its surrounding neighbourhood to determine which adjacent healthy trees may catch fire.
-3. Accessing the Eight Neighbouring Cells
-Two nested loops, using variables `x` and `y`, are employed to access the neighbouring cells.
-Both variables range from `-1` to `1`, generating nine coordinate combinations:
+
+For every burning tree at position `(i, j)`, its surrounding neighbourhood is examined to determine which adjacent healthy trees may catch fire.
+
+### 3. Accessing the Eight Neighbouring Cells
+
+Two nested loops using variables `x` and `y` are used to access the neighbouring cells. Both variables range from `-1` to `1`.
+
+- `i, j` represent the coordinates of the burning tree.
 - `x` represents the row offset.
 - `y` represents the column offset.
 - `ni = i + x` calculates the neighbouring row index.
 - `nj = j + y` calculates the neighbouring column index.
-The combination `(0, 0)` represents the burning tree itself, while the remaining eight combinations represent its immediate neighbours, including diagonal positions.
-Eight-Neighbour Coordinate Mapping
-<img width="977" height="431" alt="image" src="https://github.com/user-attachments/assets/c0f6ae0f-0815-40bf-8063-35a42768ac3a" />
-4. Boundary Checking
-Before accessing a neighbouring cell, the algorithm validates its coordinates to ensure they remain within the valid array indices (0–9).
-This prevents out-of-bounds memory access when a burning tree is located near the edges or corners of the forest.
-5. Igniting Neighbouring Trees
-Once a valid neighbouring position is identified, the algorithm checks whether the corresponding cell in the original forest contains a healthy tree (value `1`).
-If the condition is satisfied, the corresponding cell in `newforest` is updated to the burning state (value `2`).
-This allows fire to spread in all eight directions, including diagonally.
-6. Synchronous Updating
-The simulation uses a separate original and updated array to maintain synchronous state changes.
+
+The loops generate nine coordinate combinations. The `(0, 0)` combination represents the current burning cell, while the remaining eight combinations represent its neighbours, including diagonal positions.
+
+**Eight-Neighbour Coordinate Mapping**
+
+| Row Offset (x) | Column Offset (y) | Neighbouring Position |
+|:---:|:---:|---|
+| -1 | -1 | Top-left |
+| -1 | 0 | Top |
+| -1 | 1 | Top-right |
+| 0 | -1 | Left |
+| 0 | 0 | Centre (Current Cell) |
+| 0 | 1 | Right |
+| 1 | -1 | Bottom-left |
+| 1 | 0 | Bottom |
+| 1 | 1 | Bottom-right |
+
+### 4. Boundary Checking
+
+Before accessing a neighbouring cell, the algorithm checks whether its coordinates fall within the valid array indices (`0` to `9`).
+
+This prevents out-of-bounds memory access, particularly when a burning tree is located near the edges or corners of the forest.
+
+### 5. Fire Propagation
+
+Once a valid neighbouring position is identified, the algorithm checks whether the corresponding cell in the original `forest` array contains a healthy tree (`1`).
+
+If the condition is satisfied, the corresponding cell in `newforest` is updated to the burning state (`2`).
+
+### 6. Synchronous Updating
+
+The simulation uses two separate arrays to maintain synchronous state changes:
+
 - The original `forest` array is used to identify burning trees and examine their neighbours.
-- The `newforest` array stores all newly ignited trees.
+- The `newforest` array stores newly ignited trees.
 - Newly ignited trees do not spread fire during the same iteration.
-This ensures that fire propagation occurs simultaneously based on the original forest state, rather than spreading repeatedly within a single iteration.
-7. Displaying the Updated Forest
+
+This ensures that fire propagation is calculated using the original forest state, preventing newly ignited trees from spreading fire immediately.
+
+### 7. Displaying the Updated Forest
+
 After completing the fire propagation process, the updated `newforest` array is traversed and displayed.
-The program then calculates the updated statistics, including the number of healthy trees, burning trees, burnt trees and empty cells.
+
+The program then calculates the updated forest statistics, including healthy trees, burning trees, burnt trees and empty cells.
+
+> **Note:** The current implementation performs one iteration of fire propagation. Multiple iterations can be introduced to simulate the progressive spread of fire across the forest.
+
 
 
 
