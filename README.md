@@ -1,4 +1,33 @@
+# Forest Fire Simulator 
 
+## About the Project
+
+Forest Fire Simulator is a C-based simulation project designed to demonstrate how a forest fire can spread across a forest represented by a two-dimensional grid.
+
+The project provides a simplified environment in which users can create different forest configurations and observe how fire propagation affects the forest over successive simulation steps.
+
+By representing the forest through individual grid cells, the simulator makes the process of fire spread easier to understand, observe and experiment with.
+
+## Problem Statement
+
+Forest fires can spread rapidly and cause significant damage to natural ecosystems, wildlife habitats and surrounding environments.
+
+Understanding how a fire propagates through a forest is important, but the process can be difficult to visualise through theoretical explanations alone. The interaction between burning and unburnt areas, the changing state of trees and the progression of fire over time can be challenging to understand without a visual or computational representation.
+
+There is a need for a simple, accessible simulation tool that demonstrates these processes in an interactive and understandable way.
+
+## Project Objective
+
+The objective of Forest Fire Simulator is to provide a beginner-friendly computational model that helps users explore the basic dynamics of forest fire propagation.
+
+The project aims to:
+
+- Demonstrate how fire spreads across a grid-based forest.
+- Allow users to experiment with different initial forest configurations.
+- Illustrate the changing state of forest cells as a simulation progresses.
+- Encourage computational thinking through the modelling of a real-world environmental phenomenon.
+
+**Note:** This project is an educational simulation based on simplified rules. It is not intended to predict actual wildfire behaviour or replace professional fire prediction systems.
 ## How the Simulation Works
 
 The simulation follows a sequence of operations to initialise the forest, identify burning trees, propagate fire and display the updated forest.
