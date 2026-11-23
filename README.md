@@ -28,40 +28,85 @@ The project aims to:
 - Encourage computational thinking through the modelling of a real-world environmental phenomenon.
 
 **Note:** This project is an educational simulation based on simplified rules. It is not intended to predict actual wildfire behaviour or replace professional fire prediction systems.
+
+## Forest Cell Representation
+
+Each cell in the forest can have one of the following four states:
+
+| Value | Symbol | Description |
+|:---:|:---:|---|
+| 0 | `.` | Empty space |
+| 1 | `T` | Healthy tree |
+| 2 | `F` | Burning tree |
+| 3 | `B` | Burnt tree |
+
+
+---
+
 ## How the Simulation Works
 
-The simulation follows a sequence of operations to initialise the forest, identify burning trees, propagate fire and display the updated forest.
+The simulation follows a sequence of operations to initialise the forest, propagate fire and display the final forest.
 
-1. Initialise a 10 × 10 forest.
-2. Display the original forest.
-3. Calculate the initial forest statistics.
-4. Create a separate array called `newforest`.
-5. Identify burning trees in the original forest.
-6. Examine all eight neighbouring cells, including diagonal positions.
-7. If a neighbouring cell contains a healthy tree, mark it as burning in `newforest`.
-8. Display the updated forest and calculate its statistics.
+### 1. Forest Initialisation
+
+The program provides two options for creating the forest:
+
+**Option 1: Randomly Generated Forest**
+- The program automatically generates a 10 × 10 forest.
+- Each cell is assigned a random value between 0 and 3 using `rand() % 4`.
+- This represents a randomly distributed combination of empty spaces, healthy trees, burning trees and burnt trees.
+
+**Option 2: User-Designed Forest**
+- The user manually enters the value of each cell.
+- The program accepts values from 0 to 3.
+- Input validation ensures that invalid values are rejected and the user is prompted to enter a valid number.
+
+### 2. Displaying the Original Forest
+
+Once the forest is initialised, the program displays the original 10 × 10 grid.
+
+The numerical values are represented using symbols:
+- `.` for empty spaces
+- `T` for healthy trees
+- `F` for burning trees
+- `B` for burnt trees
+
+### 3. Calculating Initial Forest Statistics
+
+The program maintains four counters to calculate the initial forest composition:
+
+- `ce` – Number of empty spaces
+- `ch` – Number of healthy trees
+- `cb` – Number of burning trees
+- `cbt` – Number of burnt trees
+
+These statistics are displayed before the fire propagation process begins.
 
 ---
 
 ## Fire Propagation Algorithm
 
-The forest fire simulation uses a neighbourhood-based propagation algorithm to model how fire spreads from burning trees to adjacent healthy trees.
+The simulation uses a neighbourhood-based propagation algorithm to model the spread of fire from burning trees to adjacent healthy trees.
 
-### 1. Initialisation and Array Copying
+### 4. Creating a Separate Array
 
-- Initialise the original forest with four possible cell states: Empty (`0`), Healthy (`1`), Burning (`2`) and Burnt (`3`).
-- Display the initial forest and calculate the number of cells belonging to each state.
-- Create a separate array, `newforest[10][10]`, by copying the original forest. This array stores the updated forest states.
+A second two-dimensional array, `newforest[10][10]`, is used to store the updated forest states.
 
-### 2. Identifying Burning Trees
+At the beginning of every iteration, all elements of the original `forest` array are copied into `newforest`.
 
-The algorithm traverses the original forest using nested loops to identify cells containing burning trees (value `2`).
+This ensures that changes are calculated separately before being applied to the original forest.
 
-For every burning tree at position `(i, j)`, its surrounding neighbourhood is examined to determine which adjacent healthy trees may catch fire.
+### 5. Identifying Burning Trees
 
-### 3. Accessing the Eight Neighbouring Cells
+The program traverses the original forest using nested `for` loops to identify cells containing burning trees (value `2`).
 
-Two nested loops using variables `x` and `y` are used to access the neighbouring cells. Both variables range from `-1` to `1`.
+Whenever a burning tree is identified at position `(i, j)`, its surrounding eight neighbouring cells are examined.
+
+### 6. Accessing the Eight Neighbouring Cells
+
+Two nested loops using variables `x` and `y` are used to examine the surrounding neighbourhood.
+
+Both variables range from `-1` to `1`.
 
 - `i, j` represent the coordinates of the burning tree.
 - `x` represents the row offset.
@@ -85,36 +130,107 @@ The loops generate nine coordinate combinations. The `(0, 0)` combination repres
 | 1 | 0 | Bottom |
 | 1 | 1 | Bottom-right |
 
-### 4. Boundary Checking
+### 7. Boundary Checking
 
-Before accessing a neighbouring cell, the algorithm checks whether its coordinates fall within the valid array indices (`0` to `9`).
+Before accessing a neighbouring cell, the algorithm checks whether its coordinates fall within the valid array indices (0 to 9).
 
-This prevents out-of-bounds memory access, particularly when a burning tree is located near the edges or corners of the forest.
+The condition:
 
-### 5. Fire Propagation
+`(ni >= 0 && ni < 10) && (nj >= 0 && nj < 10)`
 
-Once a valid neighbouring position is identified, the algorithm checks whether the corresponding cell in the original `forest` array contains a healthy tree (`1`).
+ensures that the program does not access memory outside the boundaries of the array.
 
-If the condition is satisfied, the corresponding cell in `newforest` is updated to the burning state (`2`).
+This is particularly important when a burning tree is located near the edges or corners of the forest.
 
-### 6. Synchronous Updating
+### 8. Fire Propagation and Burning-to-Burnt Transition
+
+Once a valid neighbouring position is identified, the program checks whether the corresponding cell in the original `forest` array contains a healthy tree (value `1`).
+
+If the condition is satisfied:
+- The corresponding cell in `newforest` is changed to burning (value `2`).
+- The variable `a` is incremented to record that a new tree has caught fire.
+
+Additionally, the original burning tree is marked as burnt (value `3`) in `newforest`.
+
+This means that during each iteration:
+- Previously burning trees become burnt.
+- Adjacent healthy trees catch fire.
+- Empty spaces and already burnt trees retain their states.
+
+### 9. Synchronous Updating
 
 The simulation uses two separate arrays to maintain synchronous state changes:
 
-- The original `forest` array is used to identify burning trees and examine their neighbours.
-- The `newforest` array stores newly ignited trees.
+- The original `forest` array is used to identify currently burning trees and examine their neighbours.
+- The `newforest` array stores the updated states, including newly burning and burnt trees.
 - Newly ignited trees do not spread fire during the same iteration.
 
-This ensures that fire propagation is calculated using the original forest state, preventing newly ignited trees from spreading fire immediately.
+After all cells have been examined, the contents of `newforest` are copied back into the original `forest` array.
 
-### 7. Displaying the Updated Forest
+This ensures that newly ignited trees participate in fire propagation only during the next iteration.
 
-After completing the fire propagation process, the updated `newforest` array is traversed and displayed.
+---
 
-The program then calculates the updated forest statistics, including healthy trees, burning trees, burnt trees and empty cells.
+## 10. Repeated Fire Propagation Using a Do-While Loop
 
-> **Note:** The current implementation performs one iteration of fire propagation. Multiple iterations can be introduced to simulate the progressive spread of fire across the forest.
+Unlike a single-iteration simulation, this updated program uses a `do-while` loop to simulate the progressive spread of fire.
+
+The variable `a` tracks the number of newly ignited trees during each iteration.
+
+The process works as follows:
+
+1. The variable `a` is initialised to zero.
+2. The original forest is copied into `newforest`.
+3. All currently burning trees are identified.
+4. Their eight neighbouring cells are examined.
+5. Healthy neighbouring trees are marked as burning.
+6. Previously burning trees are changed to burnt.
+7. The updated array is copied back into the original forest.
+8. The loop repeats as long as `a > 0`.
+
+When no new healthy trees catch fire, `a` remains zero and the loop terminates.
+
+Therefore, the simulation continues until the fire can no longer spread.
+
+---
+
+## 11. Displaying the Final Forest
+
+After the propagation loop terminates, the program displays the final forest using the same symbolic representation:
+
+- `.` – Empty space
+- `T` – Healthy tree
+- `F` – Burning tree
+- `B` – Burnt tree
+
+At this stage, all trees that caught fire during the simulation have transitioned to the burnt state, while healthy trees that were not reached by the fire remain unchanged.
+
+**Note:** The program displays the initial forest statistics before propagation. It does not currently calculate or display a separate set of final forest statistics.
+
+---
+
+## Algorithm Summary
+
+The overall working of the simulation can be summarised as follows:
+
+1. Start the program.
+2. Ask the user to choose between a randomly generated forest and a user-designed forest.
+3. Initialise the 10 × 10 forest.
+4. Display the original forest.
+5. Calculate and display the initial forest statistics.
+6. Enter the `do-while` propagation loop.
+7. Copy the original forest into `newforest`.
+8. Identify all burning trees.
+9. Examine their eight neighbouring cells.
+10. Check array boundaries before accessing neighbouring cells.
+11. Mark healthy neighbouring trees as burning.
+12. Change previously burning trees into burnt trees.
+13. Copy the updated forest back into the original array.
+14. Repeat the process while new trees continue to catch fire.
+15. Display the final forest.
+16. End the program.
+
+---
 
 
-
-
+rates a basic forest fire propagation model using C programming. By combining two-dimensional arrays, neighbourhood checking and iterative updating, it simulates how fire spreads through a forest until no further healthy trees can catch fire.
