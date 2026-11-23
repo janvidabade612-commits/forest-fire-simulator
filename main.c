@@ -10,7 +10,9 @@ printf("2.Design your own forest\n");
 printf("CHOOSE YOUR NUMBER:");
 scanf("%d",&choice);
     int forest[10][10];
+    int newforest[10][10];
     int ce=0,ch=0,cb=0,cbt=0;
+  
     switch(choice){
         case 1:
         {
@@ -46,9 +48,11 @@ scanf("%d",&choice);
                     }
                         
             }
-            }
+            }//end of input
     }
-            for(int i=0;i<10;i++){
+    
+            
+            for(int i=0;i<10;i++){//displaying the input
                 for(int j=0;j<10;j++){
                         if(forest[i][j]==0)
                     {
@@ -74,23 +78,26 @@ scanf("%d",&choice);
                     }
                 printf("\n");
             }
+            //end of display
+            
            
-printf("\n===== FOREST STATISTICS =====\n");
+printf("\n===== FOREST STATISTICS =====\n");//display stats 
 printf("The number of empty spots are: %d\n", ce);
 printf("The number of healthy trees are: %d\n", ch);
 printf("The number of burning trees are: %d\n", cb);
 printf("The number of burnt trees are: %d\n", cbt);
-        
-
-int newforest[10][10];
-for(int i = 0; i < 10; i++) {
+int a;
+do{//spread of fire
+    a=0;
+    for(int i = 0; i < 10; i++) {//copy the og forest
     for(int j = 0; j < 10; j++) {
         newforest[i][j] = forest[i][j];
     }
 }
-for(int i = 0; i < 10; i++) {
+for(int i = 0; i < 10; i++){ 
     for(int j = 0; j < 10; j++) {
         if(forest[i][j]==2){
+            newforest[i][j]=3;
             for(int x=-1;x<=1;x++){
                 for(int y=-1;y<=1;y++){
                     int ni=x+i;
@@ -98,16 +105,22 @@ for(int i = 0; i < 10; i++) {
                     if((ni>=0 && ni<10) && (nj>=0 && nj<10)){
                         if(forest[ni][nj]==1){
                             newforest[ni][nj]=2;
+                            a=a+1;
                         }
                     }
-                       
-                       
                 }
             }
         }
     }
+   
 }
-printf("====Forest after Fire====\n");
+    for(int i = 0; i < 10; i++) {//give status of og to new
+    for(int j = 0; j < 10; j++) {
+        forest[i][j] = newforest[i][j];
+    }
+    }
+}while(a>0);
+printf("====Forest after Fire====\n");//display of forest after fire
 for(int i=0;i<10;i++){
     for(int j=0;j<10;j++){
 
@@ -138,5 +151,7 @@ for(int i=0;i<10;i++){
 }
     return 0;
 }
+   
+
 
 
