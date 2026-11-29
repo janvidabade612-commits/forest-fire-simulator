@@ -54,6 +54,33 @@ scanf("%d",&choice);
             }
             }//end of input
     }
+int wind;
+printf("\n====WIND DIRECTION====\n");
+printf("1. North\n");
+printf("2. North-East\n");
+printf("3. East\n");
+printf("4. South-East\n");
+printf("5. South\n");
+printf("6. South-West\n");
+printf("7. West\n");
+printf("8. North-West\n");
+printf("Enter Wind Direction(1-8):\n");
+scanf("%d",&wind);
+while((wind<1) || (wind>8)){
+    printf("Invalid Option,Choose(1-8):");
+    printf("%d",&wind);
+}
+int speed;
+printf("\n====WIND SPEED====\n");
+printf("1.High");
+printf("2.Moderate");
+printf("3.Low");
+printf("Enter Wind Speed(1-3):\n");
+scanf("%d",&speed);
+while((speed<1) || (speed>3)){
+    printf("Invalid Option,Choose(1-3):");
+    printf("%d",&speed);
+}
     
             
             for(int i=0;i<10;i++){//displaying the input
