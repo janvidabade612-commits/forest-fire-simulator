@@ -18,14 +18,7 @@ The project demonstrates the use of **2D arrays, loops, conditional statements, 
 - **Round-Based Simulation:** Tracks the number of newly burning trees in each round.
 - **Execution Time:** Calculates the time taken by the simulation using the C time library.
 
-## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| C Programming | Core programming language |
-| stdio.h | Input and output operations |
-| stdlib.h | Random number generation |
-| time.h | Random seed generation and execution time calculation |
 
 ## How the Simulation Works
 
@@ -194,68 +187,7 @@ The use of two arrays ensures that changes in one round do not immediately affec
 
 The simulation uses a `do-while` loop to continue the process while new trees are catching fire.
 
-## Sample Output
 
-```text
-====PLEASE CHOOSE YOUR PREFERENCE====
-
-1. Use a random generated forest
-2. Design your own forest
-
-CHOOSE YOUR NUMBER: 1
-
-T   .   F   T   T   .   T
-T   T   T   .   T   T   .
-.   T   T   T   .   T   T
-T   T   .   T   T   T   T
-
-==== FOREST STATISTICS ====
-
-The number of empty spots are: 12
-The number of healthy trees are: 65
-The number of burning trees are: 15
-The number of burnt trees are: 8
-
-==== ENVIRONMENTAL CONDITIONS ====
-
-1. Fire with wind
-2. Fire without wind
-
-Enter your choice (1-2): 1
-
-==== WIND DIRECTION ====
-
-1. North
-2. North-East
-3. East
-4. South-East
-5. South
-6. South-West
-7. West
-8. North-West
-
-Enter Wind Direction (1-8): 3
-
-==== WIND SPEED ====
-
-1. Low
-2. Moderate
-3. High
-
-Enter Wind Speed (1-3): 2
-
-==== Forest Fire Analysis ====
-
-The number of trees burning in round 1 is: 12
-The number of trees burning in round 2 is: 8
-The number of trees burning in round 3 is: 0
-
-===== SIMULATION TIME =====
-
-Time taken: 0.000120 seconds
-```
-
-*Note: The above is an illustrative output. Actual results will vary depending on the randomly generated or manually designed forest.*
 
 ## How to Run the Project
 
